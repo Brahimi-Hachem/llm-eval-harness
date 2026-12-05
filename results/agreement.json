@@ -1,0 +1,27 @@
+{
+ "n": 30,
+ "kappa": 0.7143,
+ "kappa_ci95": [
+  0.0,
+  1.0
+ ],
+ "raw_agreement": 0.9333,
+ "raw_agreement_ci95": [
+  0.8333,
+  1.0
+ ],
+ "confusion": {
+  "ref_pass_judge_pass": 25,
+  "ref_pass_judge_fail": 2,
+  "ref_fail_judge_pass": 0,
+  "ref_fail_judge_fail": 3
+ },
+ "disagreements": [
+  "op12|qwen3:14b",
+  "op15|qwen3:14b"
+ ],
+ "label_sources": [
+  "reference labels by Claude (not human)"
+ ],
+ "judge_model": "gpt-oss:20b"
+}

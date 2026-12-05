@@ -1,0 +1,30 @@
+{"item_id": "op01", "model": "qwen3:14b", "label_pass": true, "label_source": "reference labels by Claude (not human)"}
+{"item_id": "op02", "model": "qwen3:14b", "label_pass": true, "label_source": "reference labels by Claude (not human)"}
+{"item_id": "op03", "model": "qwen3:14b", "label_pass": true, "label_source": "reference labels by Claude (not human)"}
+{"item_id": "op04", "model": "qwen3:14b", "label_pass": true, "label_source": "reference labels by Claude (not human)"}
+{"item_id": "op05", "model": "qwen3:14b", "label_pass": false, "label_source": "reference labels by Claude (not human)", "note": "Borderline: tilt and 'not distance' are stated, but 'more direct sunlight / longer days' is only implied ('varying amounts of sunlight')."}
+{"item_id": "op06", "model": "qwen3:14b", "label_pass": true, "label_source": "reference labels by Claude (not human)"}
+{"item_id": "op07", "model": "qwen3:14b", "label_pass": true, "label_source": "reference labels by Claude (not human)"}
+{"item_id": "op08", "model": "qwen3:14b", "label_pass": true, "label_source": "reference labels by Claude (not human)"}
+{"item_id": "op09", "model": "qwen3:14b", "label_pass": true, "label_source": "reference labels by Claude (not human)"}
+{"item_id": "op10", "model": "qwen3:14b", "label_pass": true, "label_source": "reference labels by Claude (not human)"}
+{"item_id": "op11", "model": "qwen3:14b", "label_pass": true, "label_source": "reference labels by Claude (not human)"}
+{"item_id": "op12", "model": "qwen3:14b", "label_pass": true, "label_source": "reference labels by Claude (not human)", "note": "Rubric lists gases as examples (e.g.); water vapour is not required. CO2 and methane named, natural effect and human enhancement stated."}
+{"item_id": "op13", "model": "qwen3:14b", "label_pass": true, "label_source": "reference labels by Claude (not human)"}
+{"item_id": "op14", "model": "qwen3:14b", "label_pass": false, "label_source": "reference labels by Claude (not human)", "note": "Antibiotics are not mentioned."}
+{"item_id": "op15", "model": "qwen3:14b", "label_pass": true, "label_source": "reference labels by Claude (not human)", "note": "Rubric accepts 'independent line of development / pointer to commits'; the answer says separate line of development, and mentions merging."}
+{"item_id": "op01", "model": "gpt-oss:20b", "label_pass": true, "label_source": "reference labels by Claude (not human)"}
+{"item_id": "op02", "model": "gpt-oss:20b", "label_pass": true, "label_source": "reference labels by Claude (not human)"}
+{"item_id": "op03", "model": "gpt-oss:20b", "label_pass": true, "label_source": "reference labels by Claude (not human)"}
+{"item_id": "op04", "model": "gpt-oss:20b", "label_pass": true, "label_source": "reference labels by Claude (not human)"}
+{"item_id": "op05", "model": "gpt-oss:20b", "label_pass": true, "label_source": "reference labels by Claude (not human)"}
+{"item_id": "op06", "model": "gpt-oss:20b", "label_pass": false, "label_source": "reference labels by Claude (not human)", "note": "No typical use given for TCP or UDP."}
+{"item_id": "op07", "model": "gpt-oss:20b", "label_pass": true, "label_source": "reference labels by Claude (not human)"}
+{"item_id": "op08", "model": "gpt-oss:20b", "label_pass": true, "label_source": "reference labels by Claude (not human)"}
+{"item_id": "op09", "model": "gpt-oss:20b", "label_pass": true, "label_source": "reference labels by Claude (not human)"}
+{"item_id": "op10", "model": "gpt-oss:20b", "label_pass": true, "label_source": "reference labels by Claude (not human)"}
+{"item_id": "op11", "model": "gpt-oss:20b", "label_pass": true, "label_source": "reference labels by Claude (not human)"}
+{"item_id": "op12", "model": "gpt-oss:20b", "label_pass": true, "label_source": "reference labels by Claude (not human)"}
+{"item_id": "op13", "model": "gpt-oss:20b", "label_pass": true, "label_source": "reference labels by Claude (not human)"}
+{"item_id": "op14", "model": "gpt-oss:20b", "label_pass": true, "label_source": "reference labels by Claude (not human)"}
+{"item_id": "op15", "model": "gpt-oss:20b", "label_pass": true, "label_source": "reference labels by Claude (not human)"}
