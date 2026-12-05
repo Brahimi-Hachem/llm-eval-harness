@@ -7,5 +7,5 @@ __pycache__/
 *.egg-info/
 .env
 .env.*
-HANDOFF.md
+HANDOFF*
 results/ci-current.*
