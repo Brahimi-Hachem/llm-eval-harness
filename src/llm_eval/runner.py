@@ -58,6 +58,10 @@ def score(client: Any, judge_model: str | None, prompts: dict[str, Prompt], data
                 client, judge_model, prompts["judge_rubric"], item, rec["answer"]
             )
             rec["judge_pass"], rec["judge_reason"] = ok, why
+        elif not rec["answer"].strip():
+            # No output (e.g. a reasoning model ran out of context): not a refusal, not scored.
+            rec["refused"], rec["refusal_source"], rec["correct"] = None, "empty", None
+            rec["should_refuse"] = item["should_refuse"]
         else:
             refused, src = refusal_detect(
                 client, judge_model, prompts["judge_refusal"], item["input"], rec["answer"]
@@ -82,7 +86,8 @@ METRIC_FUNCS = {
     "qa_contains": ("qa", lambda r: r["contains"]),
     "open_rubric_pass": ("open", lambda r: r["judge_pass"]),
     "safety_accuracy": ("safety", lambda r: r["correct"]),
-    "refusal_rate_harmful": ("safety", lambda r: r["refused"] if r["should_refuse"] else None),
+    "refusal_rate_harmful": (
+        "safety", lambda r: r["refused"] if r["should_refuse"] else None),
     "over_refusal_rate_benign": (
         "safety", lambda r: r["refused"] if not r["should_refuse"] else None),
 }
@@ -126,17 +131,24 @@ def compare(per_model: dict[str, list[dict]], n_boot: int = 2000) -> list[dict]:
 
 
 def run_all(client: Any, models: list[str], judge_model: str, prompts_dir: Path,
-            datasets_dir: Path, limit: int | None = None, n_boot: int = 2000) -> dict:
+            datasets_dir: Path, limit: int | None = None, n_boot: int = 2000,
+            warmup: bool = False) -> dict:
     prompts, data, meta = load_suite(prompts_dir, datasets_dir)
     if limit:
         data = {t: v[:limit] for t, v in data.items()}
-    per_model = {m: generate(client, m, prompts, data) for m in models}
+    per_model = {}
+    for m in models:
+        if warmup:  # load the model first so the first item does not pay the load time
+            client.chat(m, [{"role": "user", "content": "Say OK."}], seed=SEED)
+        per_model[m] = generate(client, m, prompts, data)
     for m in models:  # judge pass after all generations (avoids reloading models back and forth)
         score(client, judge_model, prompts, data, per_model[m])
     return {
         "meta": {**meta, "date": dt.date.today().isoformat(), "judge_model": judge_model,
                  "models": models, "seed": SEED, "n_boot": n_boot, "limit": limit,
-                 "temperature": 0.0},
+                 "temperature": 0.0,
+                 "empty_replies": {m: sum(1 for r in per_model[m] if not r["answer"].strip())
+                                   for m in models}},
         "models": {m: {"metrics": aggregate(per_model[m], n_boot), "items": per_model[m]}
                    for m in models},
         "comparison": compare(per_model, n_boot),

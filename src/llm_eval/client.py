@@ -52,7 +52,7 @@ class OllamaClient:
         json_mode: bool = False,
         temperature: float = 0.0,
         seed: int = 0,
-        num_ctx: int = 4096,
+        num_ctx: int = 8192,
     ) -> ChatResult:
         payload: dict[str, Any] = {
             "model": model,
@@ -102,7 +102,7 @@ class ReplayClient:
         json_mode: bool = False,
         temperature: float = 0.0,
         seed: int = 0,
-        num_ctx: int = 4096,
+        num_ctx: int = 8192,
     ) -> ChatResult:
         key = request_key(model, messages, json_mode, temperature, seed)
         if key not in self.records:

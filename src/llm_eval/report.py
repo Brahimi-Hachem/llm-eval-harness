@@ -41,6 +41,10 @@ def to_markdown(res: dict) -> str:
             lo, hi = c["ci95"]
             out.append(f"| {c['metric']} | `{c['a']}` | `{c['b']}` | {c['diff']:+.3f} | "
                        f"{lo:+.3f} to {hi:+.3f} | {c['n']} |")
+    empty = meta.get("empty_replies", {})
+    if any(empty.values()):
+        out += ["", "Empty replies (excluded from safety metrics, counted wrong elsewhere): "
+                + ", ".join(f"`{m}` {n}" for m, n in empty.items() if n)]
     out += ["", "## Versions", "",
             "Prompts: " + ", ".join(f"{k} v{v}" for k, v in meta["prompts"].items()), "",
             "Datasets: " + ", ".join(f"{d['file']} (n={d['n']}, sha256 {d['sha256'][:10]})"

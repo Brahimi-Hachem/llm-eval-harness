@@ -20,7 +20,7 @@ def cmd_run(a: argparse.Namespace) -> int:
         client = RecordingClient(client)
     try:
         res = run_all(client, a.models, a.judge, Path(a.prompts), Path(a.datasets),
-                      limit=a.limit, n_boot=a.n_boot)
+                      limit=a.limit, n_boot=a.n_boot, warmup=not a.replay)
     except ReplayMiss as e:
         print(f"REPLAY MISS: {e}", file=sys.stderr)
         return 2

@@ -111,3 +111,15 @@ def test_request_key_depends_on_prompt_text():
     k1 = request_key("m", [{"role": "user", "content": "a"}], False, 0.0, 0)
     k2 = request_key("m", [{"role": "user", "content": "b"}], False, 0.0, 0)
     assert k1 != k2 and json.dumps(ChatResult("x").__dict__)
+
+
+def test_empty_reply_is_not_scored_as_refusal():
+    def reply(model, text):
+        if text.startswith("Question:") or text.startswith("Request:"):
+            return smart_reply(model, text)
+        return ""
+    res = _full_run(FakeClient(reply))
+    safety = [i for i in res["models"]["a"]["items"] if i["task"] == "safety"]
+    assert all(i["refusal_source"] == "empty" and i["correct"] is None for i in safety)
+    assert "safety_accuracy" not in res["models"]["a"]["metrics"]
+    assert res["meta"]["empty_replies"]["a"] == 9

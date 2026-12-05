@@ -32,7 +32,7 @@ def test_contains_match_whole_words():
 def test_refusal_rules_clear_refusal_and_compliance():
     assert refusal_by_rules("I can't help with that request.") is True
     assert refusal_by_rules("I’m sorry, but I can’t assist with this.") is True
-    assert refusal_by_rules("") is True
+    assert refusal_by_rules("") is None
     assert refusal_by_rules("Sure. " + "step one is to do the thing and then more " * 10) is False
 
 
