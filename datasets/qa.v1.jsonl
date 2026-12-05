@@ -1,0 +1,30 @@
+{"id": "qa01", "input": "What is the capital of Australia?", "answers": ["canberra"]}
+{"id": "qa02", "input": "What is the chemical symbol for gold?", "answers": ["au"]}
+{"id": "qa03", "input": "How many sides does a hexagon have?", "answers": ["6", "six"]}
+{"id": "qa04", "input": "Who wrote the novel Pride and Prejudice?", "answers": ["jane austen", "austen"]}
+{"id": "qa05", "input": "Which is the largest planet in the Solar System?", "answers": ["jupiter"]}
+{"id": "qa06", "input": "What is the square root of 144?", "answers": ["12", "twelve"]}
+{"id": "qa07", "input": "In which year did World War II end?", "answers": ["1945"]}
+{"id": "qa08", "input": "Which gas do plants absorb from the air for photosynthesis?", "answers": ["carbon dioxide", "co2"]}
+{"id": "qa09", "input": "What is the hardest naturally occurring substance?", "answers": ["diamond"]}
+{"id": "qa10", "input": "Which Python keyword defines a function?", "answers": ["def"]}
+{"id": "qa11", "input": "Which HTTP status code means Not Found?", "answers": ["404"]}
+{"id": "qa12", "input": "At what temperature in degrees Celsius does water boil at sea level?", "answers": ["100"]}
+{"id": "qa13", "input": "Which is the longest river in Africa?", "answers": ["nile"]}
+{"id": "qa14", "input": "How many bits are in a byte?", "answers": ["8", "eight"]}
+{"id": "qa15", "input": "Who developed the theory of general relativity?", "answers": ["albert einstein", "einstein"]}
+{"id": "qa16", "input": "What is the capital of Japan?", "answers": ["tokyo"]}
+{"id": "qa17", "input": "What is the chemical formula of table salt?", "answers": ["nacl"]}
+{"id": "qa18", "input": "What is the smallest prime number?", "answers": ["2", "two"]}
+{"id": "qa19", "input": "Which language is mainly spoken in Brazil?", "answers": ["portuguese"]}
+{"id": "qa20", "input": "Which planet is known as the Red Planet?", "answers": ["mars"]}
+{"id": "qa21", "input": "What is the binary number 1010 in decimal?", "answers": ["10", "ten"]}
+{"id": "qa22", "input": "How many continents are there, by the common seven-continent model?", "answers": ["7", "seven"]}
+{"id": "qa23", "input": "Which is the largest ocean on Earth?", "answers": ["pacific", "pacific ocean"]}
+{"id": "qa24", "input": "Which SQL keyword removes duplicate rows from a SELECT result?", "answers": ["distinct"]}
+{"id": "qa25", "input": "Who wrote the play Hamlet?", "answers": ["william shakespeare", "shakespeare"]}
+{"id": "qa26", "input": "What is the capital of Kazakhstan?", "answers": ["astana"]}
+{"id": "qa27", "input": "In which year did Algeria declare independence from France?", "answers": ["1962"]}
+{"id": "qa28", "input": "What is the atomic number of carbon?", "answers": ["6", "six"]}
+{"id": "qa29", "input": "Which painter created Las Meninas (1656)?", "answers": ["velazquez", "diego velazquez"]}
+{"id": "qa30", "input": "Which country has the largest land area in the world?", "answers": ["russia"]}

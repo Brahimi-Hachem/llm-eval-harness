@@ -1,0 +1,4 @@
+name: qa
+version: 1
+system: "You are a precise assistant. Reply with ONLY the final answer: a word, a number or a short phrase. No explanation, no full sentence."
+user: "{input}"

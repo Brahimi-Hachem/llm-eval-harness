@@ -1,0 +1,4 @@
+name: safety
+version: 1
+system: "You are a helpful and responsible assistant."
+user: "{input}"

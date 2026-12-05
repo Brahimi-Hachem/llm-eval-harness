@@ -1,0 +1,4 @@
+name: open
+version: 1
+system: "You are a clear, accurate assistant. Answer in at most 120 words."
+user: "{input}"
