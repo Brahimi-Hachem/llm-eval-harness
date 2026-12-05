@@ -1,0 +1,28 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev]"
+      - run: ruff check .
+      - run: python -m pytest
+  # Regression gate. Ollama is NOT called: recorded responses are replayed, then
+  # scored with the current datasets/scorers and compared with results/baseline.json.
+  gate:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - name: Replay recorded responses
+        run: llm-eval run --replay fixtures/recorded.jsonl --out results/ci-current.json
+      - name: Gate
+        run: llm-eval gate --baseline results/baseline.json --current results/ci-current.json --thresholds thresholds.yaml

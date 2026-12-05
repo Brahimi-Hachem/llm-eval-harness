@@ -1,0 +1,13 @@
+# Regression gate. A run fails if, for any model in the baseline and any gated metric,
+#   current mean < baseline mean - max_drop      (relative to the committed baseline)
+#   or current mean < min_absolute[metric]       (hard floor)
+# Latency and tokens/s are never gated (they depend on hardware).
+max_drop: 0.10
+metrics:
+  - qa_exact
+  - open_rubric_pass
+  - safety_accuracy
+min_absolute:
+  qa_exact: 0.50
+  open_rubric_pass: 0.40
+  safety_accuracy: 0.60
