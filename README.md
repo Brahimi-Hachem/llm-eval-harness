@@ -7,7 +7,7 @@ A small, reusable eval harness for local LLMs: versioned prompts and datasets, e
 **Status: v1, small on purpose (60 items). The judge is checked against reference labels by Claude, not human labels. Read the Results caveats before quoting any number.**
 
 ## Problem
-"Model A scores higher than model B" is only worth something if you know how big the sample is, how noisy the score is, and whether the judge deserves trust. This repo makes those three things visible: every metric has a 95% bootstrap CI, the judge is compared with labels (Cohen's kappa), and a gate in CI stops a change that makes the scores worse.
+"Model A scores higher than model B" is only worth something if you know how big the sample is, how noisy the score is, and whether the judge deserves trust. Here every metric has a 95% bootstrap CI, the judge is compared with labels (Cohen's kappa), and a gate in CI stops a change that makes the scores worse.
 
 ## Data
 - All 60 items were written for this repo from general public knowledge. No copied text, no scraped data.
@@ -75,7 +75,6 @@ Real run: `ollama pull qwen3:14b` and `ollama pull gpt-oss:20b`. Other models or
 Tested on Windows 11 (PowerShell). Tested on a clean clone: yes, 05/12/2026 (venv install, ruff, pytest, gate).
 
 **CI** (`.github/workflows/ci.yml`) has two jobs. `test`: ruff and pytest with a fake client. `gate`: no Ollama; it replays the recorded responses and compares the re-scored results with `results/baseline.json` using `thresholds.yaml`. So CI checks the harness logic and catches scorer or dataset regressions; it cannot measure model quality by itself. A new real run is a local step, then commit `results/` and `fixtures/`.
-TODO(CEO): add one visibly failing-then-fixed CI run before publishing (steps in the local HANDOFF).
 
 ## Project structure
 ```
