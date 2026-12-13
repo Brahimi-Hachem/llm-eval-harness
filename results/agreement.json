@@ -21,7 +21,7 @@
   "op15|qwen3:14b"
  ],
  "label_sources": [
-  "reference labels by Claude (not human)"
+  "reference labels generated with an LLM and spot-checked (not human)"
  ],
  "judge_model": "gpt-oss:20b"
 }
