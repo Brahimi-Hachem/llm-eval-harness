@@ -4,7 +4,7 @@
 
 A small, reusable eval harness for local LLMs: versioned prompts and datasets, exact-match, a rubric LLM judge, a refusal detector, latency and tokens/s, bootstrap confidence intervals, and a CI regression gate that fails the build when quality drops. Demonstrated on `qwen3:14b` vs `gpt-oss:20b` through Ollama.
 
-**Status: v1, small on purpose (60 items). The judge is checked against reference labels generated with an LLM and spot-checked, not human labels. Read the Results caveats before quoting any number.**
+**Status: v1, small on purpose (60 items). The judge is checked against reference labels generated with an LLM, not human labels. Read the Results caveats before quoting any number.**
 
 ## Problem
 "Model A scores higher than model B" is only worth something if you know how big the sample is, how noisy the score is, and whether the judge deserves trust. Here every metric has a 95% bootstrap CI, the judge is compared with labels (Cohen's kappa), and a gate in CI stops a change that makes the scores worse.
@@ -59,7 +59,7 @@ Paired difference, qwen3 minus gpt-oss: QA exact +0.067 (0.000 to +0.167); open 
 | Reference pass, judge fail | 2 (op12 and op15, both `qwen3:14b`) |
 | Reference fail, judge pass | 0 |
 
-**Read this first.** The labels are reference labels generated with an LLM and spot-checked (not human labels). The labeller had already seen the judge's reasons for its failing verdicts, so the labels are not blind. n = 30 and the kappa CI spans 0 to 1: the agreement is indicative only. Each label row carries `label_source`.
+**Read this first.** The labels are reference labels generated with an LLM (not human labels). The labeller had already seen the judge's reasons for its failing verdicts, so the labels are not blind. n = 30 and the kappa CI spans 0 to 1: the agreement is indicative only. Each label row carries `label_source`.
 
 What the disagreements show: the judge was stricter than the reference on 2 `qwen3:14b` answers (it demanded "water vapour" and "pointer to commits", which the rubric lists as examples or alternatives). Under the reference labels the open-answer gap shrinks from 0.733 vs 0.933 to 0.867 vs 0.933 (13/15 vs 14/15). The judge is also `gpt-oss:20b`, one of the two candidates, so a self-preference effect cannot be excluded.
 
